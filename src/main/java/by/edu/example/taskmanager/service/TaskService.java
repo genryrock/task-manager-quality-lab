@@ -1,20 +1,21 @@
 package by.edu.example.taskmanager.service;
 
-import by.edu.example.taskmanager.exception.InvalidTaskDataException;
-import by.edu.example.taskmanager.exception.TaskNotFoundException;
-import by.edu.example.taskmanager.model.Task;
-import by.edu.example.taskmanager.model.TaskPriority;
-import by.edu.example.taskmanager.model.TaskStatus;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
-
 import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+import by.edu.example.taskmanager.exception.InvalidTaskDataException;
+import by.edu.example.taskmanager.exception.TaskNotFoundException;
+import by.edu.example.taskmanager.model.Task;
+import by.edu.example.taskmanager.model.TaskPriority;
+import by.edu.example.taskmanager.model.TaskStatus;
 
 /** Сервис управления задачами на основе потокобезопасного хранилища в памяти. */
 @Service
@@ -37,6 +38,7 @@ public class TaskService {
         }
 
         log.debug("Creating task: titleLength={}, priority={}", title.length(), priority);
+        System.out.println("Creating task");
         String normalizedTitle = title.trim();
         String normalizedDescription = description == null ? "" : description.trim();
         TaskPriority effectivePriority = priority == null ? TaskPriority.NORMAL : priority;
